@@ -743,7 +743,7 @@
         { name: "Upgrade (Steps)", shift: 3 },
         { name: "SGF 2", shift: 3 },
         { name: "L&F", shift: 4 },
-        { name: "VIP Gate", shift: 3 },
+        { name: "VIP Gate", shift: 4 },
         { name: "NAM 3", shift: 2 },
         { name: "NAM 4", shift: 3 },
         { name: "NAM 5", shift: 3 },
@@ -754,19 +754,19 @@
 
       // Priority order for posts added after the core locations.
       const additionalLocations = [
-        { name: "WOK 6", shift: 3 },
+        { name: "WOK 6", shift: 4 },
         { name: "POS 4", shift: 3 },
         { name: "Sangam", shift: 4 },
         { name: "NAM 6", shift: 3 },
         { name: "SGF 3", shift: 3 },
-        { name: "WOK 7", shift: 3 },
+        { name: "WOK 7", shift: 4 },
         { name: "POS 5", shift: 3 },
         { name: "POS 6", shift: 3 },
-        { name: "NAM 7", shift: 3 },
+        { name: "NAM 7", shift: 4 },
         { name: "POS 7", shift: 3 },
         { name: "POS 8", shift: 3 },
-        { name: "NAM 8", shift: 3 },
-        { name: "WOK 8", shift: 3 }
+        { name: "NAM 8", shift: 4 },
+        { name: "WOK 8", shift: 4 }
       ];
 
       const categoryOrder = [
@@ -793,6 +793,9 @@
       ];
 
       function compareLocations(a, b) {
+        if (a.name === "Group Counter" && b.name === "POS 2" && b.shift === 1) return -1;
+        if (a.name === "POS 2" && a.shift === 1 && b.name === "Group Counter") return 1;
+
         const categoryDifference =
           categoryOrder.indexOf(categoryFor(a.name)) -
           categoryOrder.indexOf(categoryFor(b.name));
@@ -880,6 +883,9 @@
         }
 
         if (locations.some(item => item.name === "POS 5")) {
+          const posTwo = locations.find(item => item.name === "POS 2");
+          if (posTwo) posTwo.shift = 1;
+
           const posFour = locations.find(item => item.name === "POS 4");
           if (posFour) posFour.shift = 2;
         }
