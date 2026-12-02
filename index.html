@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=Pangolin&display=swap"
       rel="stylesheet"
     >
 
@@ -79,6 +79,76 @@
         text-align: center;
         font-size: clamp(19px, 3.5vw, 24px);
         letter-spacing: -.55px;
+      }
+
+      .title-last {
+        position: relative;
+        white-space: nowrap;
+      }
+
+      .byline {
+        position: absolute;
+        top: calc(50% + 5px);
+        left: calc(100% + 5px);
+        padding-bottom: 3px;
+        color: #fff;
+        font-size: 8px;
+        font-weight: 600;
+        letter-spacing: .4px;
+        white-space: nowrap;
+        transform: translateY(-50%) rotate(-9deg);
+        transform-origin: left center;
+      }
+
+      .signature {
+        position: relative;
+        display: inline-block;
+        font-family: Pangolin, "Segoe Print", cursive;
+        font-size: 1.35em;
+        font-style: normal;
+        font-weight: 700;
+        line-height: .9;
+        vertical-align: bottom;
+      }
+
+      .signature-text {
+        display: inline-block;
+        clip-path: inset(0 100% 0 0);
+        animation: signature-write 4s ease-in-out infinite;
+      }
+
+      .signature::after {
+        position: absolute;
+        right: 0;
+        bottom: -2px;
+        left: 0;
+        height: 1px;
+        background: currentColor;
+        content: "";
+        transform: scaleX(0);
+        transform-origin: left;
+        animation: signature-underline 4s ease-in-out infinite;
+      }
+
+      @keyframes signature-write {
+        0%, 12% {
+          clip-path: inset(0 100% 0 0);
+        }
+        38%, 74% {
+          clip-path: inset(0 0 0 0);
+        }
+        92%, 100% {
+          clip-path: inset(0 100% 0 0);
+        }
+      }
+
+      @keyframes signature-underline {
+        0%, 35%, 90%, 100% {
+          transform: scaleX(0);
+        }
+        55%, 78% {
+          transform: scaleX(1);
+        }
       }
 
       .card {
@@ -616,7 +686,7 @@
   <body>
     <div class="container">
       <header class="header">
-        <h1>SOB: 9 Hrs. Daily OAs' Roster</h1>
+        <h1>SOB: 9 Hrs. Daily OAs' <span class="title-last">Roster<span class="byline">by <span class="signature"><span class="signature-text">MS</span></span></span></span></h1>
       </header>
 
       <main>
